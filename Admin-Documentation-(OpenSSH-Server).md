@@ -1,0 +1,86 @@
+This is the documentation for the administrator of an OpenSSH servers, which you want other users give access to.
+
+## Contents
+
+- [Prerequisites](#prerequisites)
+- [Installation and Configuration](#installation-and-configuration)
+- [Adding a DNS Record](#adding-a-dns-record)
+
+## Prerequisites
+
+Please make sure that [motley_cue](https://motley-cue.readthedocs.io/en/latest/) is installed, configured and reachable from the Internet.
+
+## Installation and Configuration
+
+**1. Installation of `oinit-shell` and `oinit-switch`**
+
+You can either build them yourself using `make oinit-shell oinit-switch` or download them from the [latest release](https://github.com/lbrocke/oinit/releases/latest).  
+Move the programs into `/usr/local/bin/` and set the appropriate owner and permissions:
+
+```shell
+wget -q -O /usr/local/bin/oinit-shell https://github.com/lbrocke/oinit/releases/download/v1.0.0/oinit-shell-linux-amd64
+chown root:root /usr/local/bin/oinit-shell
+# Make executable
+chmod +x /usr/local/bin/oinit-shell
+
+wget -q -O /usr/local/bin/oinit-switch https://github.com/lbrocke/oinit/releases/download/v1.0.0/oinit-switch-linux-amd64
+chown root:root /usr/local/bin/oinit-switch
+# Make executable and set user "setuid" bit
+chmod +x,u+s /usr/local/bin/oinit-switch
+```
+
+**2. Creation of the `oinit` system user**
+
+```shell
+adduser --system --shell /usr/local/bin/oinit-shell --home /nonexistent --no-create-home --disabled-password oinit
+```
+
+**3. Generation of a SSH keypair in the `/etc/ssh/` directory**
+
+```shell
+ssh-keygen -t ed25519 -f /etc/ssh/host-key -N ""
+```
+
+This command will create two files:
+
+- `/etc/ssh/host-key`     (private key)
+- `/etc/ssh/host-key.pub` (public key)
+
+**4. Request signature from CA**
+
+Send your public key `/etc/ssh/host-key.pub` to the CA admin and ask him to sign it.  
+Also tell him the public URL of your motley_cue instance, e.g. `https://login.example.com:8443`.
+
+You'll get two files in return, move them into `/etc/ssh/` as well:
+
+- `/etc/ssh/host-key-cert.pub`: This is your signed OpenSSH certificate based on `/etc/ssh/host-key.pub`
+- `/etc/ssh/user-ca.pub`: This is a public key used to verify user certificates issued by the CA.
+
+**5. OpenSSH server configuration**
+
+Add the following lines to your `/etc/ssh/sshd_config` and reload your OpenSSH server afterwards:
+
+```
+HostCertificate		/etc/ssh/host-key-cert.pub
+TrustedUserCAKeys	/etc/ssh/user-ca.pub
+
+# Put this at the bottom of your sshd_config file
+Match User oinit
+	PasswordAuthentication no
+```
+
+## Adding a DNS Record
+
+To enable the automatic lookup of the oinit CA, which is responsible for your OpenSSH server, it is necessary to add a TXT record the the DNS.  
+Assuming your OpenSSH server is reachable via `login.example.com`, you should create one of the TXT records, where the content is the public URL of the oinit CA.
+
+- `_oinit-ca.login.example.com.   IN   TXT   "https://ca.example.com"` or  
+- `_oinit-ca.example.com.         IN   TXT   "https://ca.example.com"`.
+
+If you run multiple OpenSSH servers (e.g. `login{1,2,3}.example.com`), users are able to add them to their oinit configuration using wildcards (`$ oinit add *.example.com`). In this case, oinit will try to look up the TXT record with the `*` removed, resulting in `_oinit-ca.example.com.`.
+
+If you don't want to add a DNS record, tell your users they have to manually specify the oinit CA URL in order to add your OpenSSH server to their oinit configuration:
+
+```
+$ oinit add login.example.com https://ca.example.com
+```
