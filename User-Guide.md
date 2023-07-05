@@ -31,7 +31,7 @@ $ oinit add *.example.com
 $ oinit add login.example.com:1234
 ```
 
-After that, you should be able to use `ssh` as always. Please do not specify a username (other than `oinit` or your automatically provisioned username).  
+After that, you should be able to use `ssh` as always, however please do not specify a username.  
 Select your identity provider when asked and follow the prompts when asked for a password by `oidc-agent`.
 
 ```shell
@@ -48,6 +48,8 @@ $ ssh login.example.com
 ✔ Received a certificate which is valid until 2023-07-01 14:00:00 +0200 CEST
 user@host:~$
 ```
+
+*You may also log in using the name of your automatically provisioned username, however it is required that you set a password beforehand.*
 
 For `oidc-agent` version 5 and later, configurations for non-existent issuers will be created automatically. For `oidc-agent` version 4 and below, you may have to create a fitting configuration beforehand. Please refer to [the documentation](https://indigo-dc.gitbook.io/oidc-agent/user/oidc-gen) on how to do this.
 
