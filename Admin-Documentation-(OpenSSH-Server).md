@@ -61,6 +61,7 @@ You'll get two files in return, move them into `/etc/ssh/` as well:
 Add the following lines to your `/etc/ssh/sshd_config` and reload your OpenSSH server afterwards:
 
 ```
+HostKey			/etc/ssh/host-key
 HostCertificate		/etc/ssh/host-key-cert.pub
 TrustedUserCAKeys	/etc/ssh/user-ca.pub
 
