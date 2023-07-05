@@ -18,27 +18,27 @@ You can either build them yourself using `make oinit-shell oinit-switch` or down
 Move the programs into `/usr/local/bin/` and set the appropriate owner and permissions:
 
 ```shell
-wget -q -O /usr/local/bin/oinit-shell https://github.com/lbrocke/oinit/releases/download/v1.0.0/oinit-shell-linux-amd64
-chown root:root /usr/local/bin/oinit-shell
+$ wget -q -O /usr/local/bin/oinit-shell https://github.com/lbrocke/oinit/releases/download/v1.0.0/oinit-shell-linux-amd64
+$ chown root:root /usr/local/bin/oinit-shell
 # Make executable
-chmod +x /usr/local/bin/oinit-shell
+$ chmod +x /usr/local/bin/oinit-shell
 
-wget -q -O /usr/local/bin/oinit-switch https://github.com/lbrocke/oinit/releases/download/v1.0.0/oinit-switch-linux-amd64
-chown root:root /usr/local/bin/oinit-switch
+$ wget -q -O /usr/local/bin/oinit-switch https://github.com/lbrocke/oinit/releases/download/v1.0.0/oinit-switch-linux-amd64
+$ chown root:root /usr/local/bin/oinit-switch
 # Make executable and set user "setuid" bit
-chmod +x,u+s /usr/local/bin/oinit-switch
+$ chmod +x,u+s /usr/local/bin/oinit-switch
 ```
 
 **2. Creation of the `oinit` system user**
 
 ```shell
-adduser --system --shell /usr/local/bin/oinit-shell --home /nonexistent --no-create-home --disabled-password oinit
+$ adduser --system --shell /usr/local/bin/oinit-shell --home /nonexistent --no-create-home --disabled-password oinit
 ```
 
 **3. Generation of a SSH keypair in the `/etc/ssh/` directory**
 
 ```shell
-ssh-keygen -t ed25519 -f /etc/ssh/host-key -N ""
+$ ssh-keygen -t ed25519 -f /etc/ssh/host-key -N ""
 ```
 
 This command will create two files:
@@ -65,7 +65,8 @@ HostKey			/etc/ssh/host-key
 HostCertificate		/etc/ssh/host-key-cert.pub
 TrustedUserCAKeys	/etc/ssh/user-ca.pub
 
-# Put this at the bottom of your sshd_config file
+# Optional, not strictly necessary because user 'oinit' has no password set by default.
+# You may put this at the bottom of your sshd_config file, as sshd required this.
 Match User oinit
 	PasswordAuthentication no
 ```
