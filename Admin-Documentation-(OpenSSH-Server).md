@@ -32,7 +32,7 @@ $ chmod +x,u+s /usr/local/bin/oinit-switch
 **2. Creation of the `oinit` system user**
 
 ```shell
-$ adduser --system --shell /usr/local/bin/oinit-shell --home /nonexistent --no-create-home --disabled-password oinit
+$ useradd --system --shell /usr/bin/oinit-shell --home-dir /nonexistent --no-create-home --badname oinit
 ```
 
 **3. Generation of a SSH keypair in the `/etc/ssh/` directory**
