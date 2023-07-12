@@ -47,13 +47,13 @@ You may have to adjust some of the default values according to the documentation
 **4. Deploy the `oinit` CA**
 
 You can start the `oinit-ca` by providing a HTTP address to listen on, as well as the path to the configuration file.  
-A sample systemd service file is provided in [deploy/oinit-ca.service](https://github.com/lbrocke/oinit/blob/main/deploy/oinit-ca.service), which you can move to `/etc/systemd/system/` and enable using `systemctl enable oinit-ca`.
+A sample systemd service file is provided in [init/oinit-ca.service](https://github.com/lbrocke/oinit/blob/main/init/oinit-ca.service), which you can move to `/etc/systemd/system/` and enable using `systemctl enable oinit-ca`.
 
 ```shell
 $ oinit-ca 127.0.0.1:8080 /etc/oinit-ca/config.ini
 
 # or using systemd:
-$ wget -q -P /etc/systemd/system/ https://github.com/lbrocke/oinit/blob/main/deploy/oinit-ca.service
+$ wget -q -P /etc/systemd/system/ https://github.com/lbrocke/oinit/blob/main/init/oinit-ca.service
 $ systemctl enable oinit-ca.service
 $ systemctl start oinit-ca
 ```
