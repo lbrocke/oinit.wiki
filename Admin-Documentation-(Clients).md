@@ -13,7 +13,7 @@ Please make sure that [oidc-agent](https://indigo-dc.gitbook.io/oidc-agent/) is 
 
 **2. oinit**
 
-An `oinit` package for Debian/Ubuntu, CentOS/Fedora/Rocky Linux/Alma Linux/openSUSE is available from [repo.data.kit.edu](https://repo.data.kit.edu).
+An `oinit` package for Debian/Ubuntu, CentOS/Fedora/Rocky Linux/Alma Linux/openSUSE is available from [repo.data.kit.edu](https://repo.data.kit.edu) (and [repo.data.kit.edu/devel/](https://repo.data.kit.edu/devel/)).
 
 Alternatively, you may download the suitable `.deb`/`.rpm`/`.apk`/`.pkg.tar.zst` file from the [latest release](https://github.com/lbrocke/oinit/releases/latest).
 
