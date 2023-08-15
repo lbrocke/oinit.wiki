@@ -14,7 +14,13 @@ As the `oinit` CA doesn't support HTTPS, you should run a reverse proxy like ngi
 
 **1. Installation of `oinit-ca`**
 
-You can either build `oinit-ca` yourself using `make oinit-ca` or download it from the [latest release](https://github.com/lbrocke/oinit/releases/latest).
+An `oinit-ca` package for Debian/Ubuntu, CentOS/Fedora/Rocky Linux/Alma Linux/openSUSE is available from [repo.data.kit.edu](https://repo.data.kit.edu) (and [repo.data.kit.edu/devel/](https://repo.data.kit.edu/devel/)). You can skip steps 2, 3 and 4 when installing this package.
+
+Alternatively, you may download the suitable `.deb`/`.rpm`/`.apk`/`.pkg.tar.zst` file from the [latest release](https://github.com/lbrocke/oinit/releases/latest). You can skip steps 2, 3 and 4 when installing this package.
+
+A pre-built Docker image is also available, refer to section 4 (below) for this.
+
+You can also build `oinit-ca` yourself using `make oinit-ca`.
 Move the program into `/usr/local/bin/` and set the appropriate owner and permissions:
 
 ```shell
