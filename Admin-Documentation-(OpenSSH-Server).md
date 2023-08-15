@@ -71,6 +71,15 @@ Match User oinit
 	PasswordAuthentication no
 ```
 
+**6. PAM configuration**
+
+Add the following lines to `/etc/pam.d/su` to allow the oinit user to switch to other users (except root) without being prompted for a password:
+
+```
+auth [success=ignore default=1] pam_succeed_if.so use_uid user = oinit
+auth sufficient                 pam_succeed_if.so uid ne 0
+```
+
 ## Adding a DNS Record
 
 To enable the automatic lookup of the oinit CA, which is responsible for your OpenSSH server, it is necessary to add a TXT record the the DNS.  
