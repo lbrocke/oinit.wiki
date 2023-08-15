@@ -13,7 +13,9 @@ Please make sure that [oidc-agent](https://indigo-dc.gitbook.io/oidc-agent/) is 
 
 **2. oinit**
 
-You can either install the `oinit` program by building it yourself using `make oinit` or by downloading it from the [latest release](https://github.com/lbrocke/oinit/releases/latest).  
+An `oinit` package is available from [repo.data.kit.edu](https://repo.data.kit.edu).
+
+You can also either install the `oinit` program by building it yourself using `make oinit` or by downloading it from the [latest release](https://github.com/lbrocke/oinit/releases/latest).  
 Make sure the `oinit` binary is executable (`chmod +x oinit`) and resides inside a directory that is listed in the users's `$PATH`, e.g. `/usr/local/bin/`.
 
 ## System-wide configuration
