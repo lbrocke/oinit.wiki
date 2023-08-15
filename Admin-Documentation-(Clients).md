@@ -13,9 +13,11 @@ Please make sure that [oidc-agent](https://indigo-dc.gitbook.io/oidc-agent/) is 
 
 **2. oinit**
 
-An `oinit` package is available from [repo.data.kit.edu](https://repo.data.kit.edu).
+An `oinit` package for Debian/Ubuntu, CentOS/Fedora/Rocky Linux/Alma Linux/openSUSE is available from [repo.data.kit.edu](https://repo.data.kit.edu).
 
-You can also either install the `oinit` program by building it yourself using `make oinit` or by downloading it from the [latest release](https://github.com/lbrocke/oinit/releases/latest).  
+Alternatively, you may download the suitable `.deb`/`.rpm`/`.apk`/`.pkg.tar.zst` file from the [latest release](https://github.com/lbrocke/oinit/releases/latest).
+
+You can also install the `oinit` program by building it yourself using `make oinit`.
 Make sure the `oinit` binary is executable (`chmod +x oinit`) and resides inside a directory that is listed in the users's `$PATH`, e.g. `/usr/local/bin/`.
 
 ## System-wide configuration
