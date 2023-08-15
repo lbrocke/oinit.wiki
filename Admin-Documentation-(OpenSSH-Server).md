@@ -14,7 +14,11 @@ Please make sure that [motley_cue](https://motley-cue.readthedocs.io/en/latest/)
 
 **1. Installation of `oinit-shell` and `oinit-switch`**
 
-You can either build them yourself using `make oinit-shell oinit-switch` or download them from the [latest release](https://github.com/lbrocke/oinit/releases/latest).  
+An `oinit-openssh` package for Debian/Ubuntu, CentOS/Fedora/Rocky Linux/Alma Linux/openSUSE is available from [repo.data.kit.edu](https://repo.data.kit.edu) (and [repo.data.kit.edu/devel/](https://repo.data.kit.edu/devel/)). You can skip steps 2 and 3 when installing this package.
+
+Alternatively, you may download the suitable `.deb`/`.rpm`/`.apk`/`.pkg.tar.zst` file from the [latest release](https://github.com/lbrocke/oinit/releases/latest). You can skip steps 2 and 3 when installing this package.
+
+You can also install the `oinit` program by building it yourself using `make oinit-shell oinit-switch`.
 Move the programs into `/usr/local/bin/` and set the appropriate owner and permissions:
 
 ```shell
@@ -25,8 +29,8 @@ $ chmod +x /usr/local/bin/oinit-shell
 
 $ wget -q -O /usr/local/bin/oinit-switch https://github.com/lbrocke/oinit/releases/download/v1.0.0/oinit-switch-linux-amd64
 $ chown root:root /usr/local/bin/oinit-switch
-# Make executable and set user "setuid" bit
-$ chmod +x,u+s /usr/local/bin/oinit-switch
+# Make executable
+$ chmod +x /usr/local/bin/oinit-switch
 ```
 
 **2. Creation of the `oinit` system user**
