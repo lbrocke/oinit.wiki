@@ -31,8 +31,13 @@ $ oinit add *.example.com
 $ oinit add login.example.com:1234
 ```
 
+***
+
 After that, you should be able to use `ssh` as always, however please do not specify a username.  
 Select your identity provider when asked and follow the prompts when asked for a password by `oidc-agent`.
+
+You can optionally use environment variables to preselect a provider by url (`OIDC_ISS`/`OIDC_ISSUER`) or account name (`OIDC_AGENT_ACCOUNT`).  
+If you retrieve access token from another source, you can pass it to oinit using the environment variables `ACCESS_TOKEN`, `OIDC`, `OS_ACCESS_TOKEN`, `OIDC_ACCESS_TOKEN`, `WATTS_TOKEN` or `WATTSON_TOKEN`.
 
 ```shell
 $ ssh login.example.com
@@ -42,7 +47,7 @@ $ ssh login.example.com
 [4] https://iam.deep-hybrid-datacloud.eu
 [5] https://login-dev.helmholtz.de/oauth2
 [6] https://login.helmholtz.de/oauth2
-[7] https://oidc.scc.kit.edu/auth/realms/kit
+[7] https://oidc.scc.kit.edu/auth/realms/kit (Accounts: kit)
 [8] https://wlcg.cloud.cnaf.infn.it
 ? Please select a provider to use [1-8]: 7
 ✔ Received a certificate which is valid until 2023-07-01 14:00:00 +0200 CEST
@@ -55,6 +60,10 @@ For `oidc-agent` version 5 and later, configurations for non-existent issuers wi
 
 Tools relying on SSH, such as scp, rsync and git should work without any further configuration.
 
+You can also pass an existing access token
+
+***
+
 You can list all hosts known to `oinit` using the `list` command. This may also include hosts that were added system-wide by your administrator.
 
 ```shell
@@ -62,6 +71,8 @@ $ oinit list
 i The following hosts are managed by oinit:
 	login.example.com:22
 ```
+
+***
 
 To delete a host known to oinit, you can use the `delete` command:
 
