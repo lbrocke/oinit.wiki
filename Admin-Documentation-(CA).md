@@ -10,7 +10,7 @@ This is the documentation for administrators of the `oinit` certificate authorit
 
 As the `oinit` CA doesn't support HTTPS, you should run a reverse proxy like nginx or Caddy that terminates HTTPS.
 
-## Installation
+## Installation and Configuration
 
 **1. Installation of `oinit-ca`**
 
